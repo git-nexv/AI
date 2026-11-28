@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-persian: 'Vazirmatn', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -7,16 +8,16 @@
   --radius-card: 20px;
   --radius-pill: 9999px;
 
-  --glass-bg: rgba(255, 255, 255, 0.58);
-  --glass-bg-elevated: rgba(255, 255, 255, 0.72);
-  --glass-bg-hover: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.55);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.85);
+  --glass-bg-hover: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --glass-shadow: 0 12px 40px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
 
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
 
   --accent: #007aff;
   --accent-hover: #0066d6;
@@ -28,7 +29,7 @@
 
   --user-bubble-bg: rgba(0, 122, 255, 0.14);
   --user-bubble-border: rgba(0, 122, 255, 0.25);
-  --assistant-bubble-bg: rgba(255, 255, 255, 0.52);
+  --assistant-bubble-bg: rgba(255, 255, 255, 0.72);
 
   --code-bg: rgba(15, 23, 42, 0.06);
   --code-header-bg: rgba(15, 23, 42, 0.04);
@@ -40,6 +41,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --glass-bg: rgba(24, 24, 32, 0.58);
   --glass-bg-elevated: rgba(32, 32, 44, 0.75);
   --glass-bg-hover: rgba(46, 46, 62, 0.72);
@@ -193,7 +195,7 @@ body {
   font-weight: 500;
   cursor: pointer;
   box-shadow: var(--glass-highlight);
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
 .new-chat-btn:hover {
@@ -219,7 +221,6 @@ body {
   border-radius: 14px;
   cursor: pointer;
   color: var(--text-secondary);
-  transition: background 0.18s ease, color 0.18s ease;
 }
 
 .chat-item:hover {
@@ -276,7 +277,6 @@ body {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .icon-btn:hover {
@@ -350,7 +350,6 @@ body {
   font-weight: 500;
   cursor: pointer;
   box-shadow: var(--glass-highlight);
-  transition: background 0.18s ease;
 }
 
 .model-trigger:hover {
