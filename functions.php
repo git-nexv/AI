@@ -20,6 +20,23 @@ add_action( 'after_setup_theme', function () {
 } );
 
 /**
+ * Prevent caching/minification plugins (e.g. W3 Total Cache) from breaking the chat app bundle.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! is_admin() ) {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		if ( ! defined( 'DONOTMINIFY' ) ) {
+			define( 'DONOTMINIFY', true );
+		}
+		if ( ! defined( 'DONOTCDN' ) ) {
+			define( 'DONOTCDN', true );
+		}
+	}
+} );
+
+/**
  * Enqueue frontend chat styles and compiled React bundle.
  */
 add_action( 'wp_enqueue_scripts', function () {

@@ -301,6 +301,10 @@ class Liquid_Chat_GitHub_Updater {
 		}
 		delete_transient( $this->transient_key );
 		wp_clean_themes_cache();
+		wp_cache_flush();
+		if ( function_exists( 'w3tc_flush_all' ) ) {
+			w3tc_flush_all();
+		}
 
 		return true;
 	}
