@@ -77,21 +77,32 @@
 }
 
 html,
-body,
-#root {
+body {
   height: 100%;
   width: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
 }
 
 body.admin-bar,
 body.admin-bar #root {
+  height: calc(100vh - 32px);
   height: calc(100dvh - 32px);
 }
 
 @media screen and (max-width: 782px) {
   body.admin-bar,
   body.admin-bar #root {
+    height: calc(100vh - 46px);
     height: calc(100dvh - 46px);
   }
 }
@@ -99,7 +110,7 @@ body.admin-bar #root {
 body {
   font-family: var(--font-sans);
   color: var(--text-primary);
-  background-color: var(--mesh-1);
+  background-color: var(--mesh-1) !important;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -23,7 +23,7 @@ add_action( 'after_setup_theme', function () {
  * Enqueue frontend chat styles and compiled React bundle.
  */
 add_action( 'wp_enqueue_scripts', function () {
-	$theme_uri = get_template_directory_uri();
+	$theme_uri = wp_make_link_relative( get_template_directory_uri() );
 	$theme_dir = get_template_directory();
 
 	wp_enqueue_style(
@@ -37,7 +37,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style(
 			'liquid-chat-app',
 			$theme_uri . '/assets/liquid-chat.css',
-			array( 'liquid-chat-fonts' ),
+			array(),
 			LIQUID_CHAT_VERSION
 		);
 	}
@@ -54,26 +54,12 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_add_inline_script(
 			'liquid-chat-app',
 			'window.LIQUID_CHAT_CONFIG = ' . wp_json_encode( array(
-				'proxyUrl' => esc_url_raw( rest_url( 'liquid-chat/v1/proxy' ) ),
+				'proxyUrl' => wp_make_link_relative( rest_url( 'liquid-chat/v1/proxy' ) ),
 			) ) . ';',
 			'before'
 		);
 	}
 } );
-
-/**
- * Load the Vite bundle as an ES module.
- */
-add_filter( 'script_loader_tag', function ( $tag, $handle ) {
-	if ( 'liquid-chat-app' === $handle ) {
-		if ( false !== strpos( $tag, 'type=' ) ) {
-			$tag = preg_replace( '/\btype=([\'"])[^\'\"]*\1/', 'type="module"', $tag, 1 );
-		} else {
-			$tag = str_replace( '<script ', '<script type="module" ', $tag );
-		}
-	}
-	return $tag;
-}, 10, 2 );
 
 /**
  * Validate target URL to allow only public http/https endpoints (basic SSRF guard).
